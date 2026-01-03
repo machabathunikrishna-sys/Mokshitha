@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chinni 💙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+        linear-gradient(90deg,#0f2027,#203a43,#2c5364,#203a43,#0f2027);
+    background-size:500% 100%;
+    animation:bgSlide 14s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    overflow:hidden;
+}
+
+/* Horizontal gradient motion */
+@keyframes bgSlide{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Soft overlay for depth */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 20% 50%, rgba(255,255,255,0.06), transparent 60%);
+    animation:overlayMove 10s ease-in-out infinite;
+    z-index:0;
+}
+
+@keyframes overlayMove{
+    0%{transform:translateX(0);}
+    50%{transform:translateX(60px);}
+    100%{transform:translateX(0);}
+}
+
+/* Floating particles */
+.particle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:rgba(255,255,255,0.35);
+    border-radius:50%;
+    animation:floatUp linear infinite;
+    z-index:1;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh); opacity:0;}
+    30%{opacity:0.8;}
+    to{transform:translateY(-10vh); opacity:0;}
+}
+
+.wrapper{
+    max-width:650px;
+    padding:35px 30px;
+    text-align:center;
+    animation:
+        fadeUp 1.4s ease,
+        rock 6s ease-in-out infinite;
+    z-index:2;
+}
+
+/* Gentle rocking */
+@keyframes rock{
+    0%{transform:rotate(0deg);}
+    25%{transform:rotate(0.5deg);}
+    50%{transform:rotate(0deg);}
+    75%{transform:rotate(-0.5deg);}
+    100%{transform:rotate(0deg);}
+}
+
+h1{
+    font-size:2.1rem;
+    margin-bottom:25px;
+}
+
+.line{
+    font-size:1.05rem;
+    margin:14px 0;
+    opacity:0;
+    animation:reveal 0.9s ease forwards;
+}
+
+.line:nth-child(2){animation-delay:0.6s;}
+.line:nth-child(3){animation-delay:1.3s;}
+.line:nth-child(4){animation-delay:2.0s;}
+.line:nth-child(5){animation-delay:2.7s;}
+.line:nth-child(6){animation-delay:3.4s;}
+.line:nth-child(7){animation-delay:4.1s;}
+.line:nth-child(8){animation-delay:4.8s;}
+.line:nth-child(9){animation-delay:5.5s;}
+
+button{
+    margin-top:45px;
+    padding:14px 38px;
+    border:none;
+    border-radius:30px;
+    font-size:1rem;
+    background:#00c6ff;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.06);
+    box-shadow:0 0 20px rgba(0,198,255,0.7);
+}
+
+@keyframes reveal{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(35px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<32;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(6+Math.random()*6)+"s";
+    p.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(p);
+}
+</script>
+
+<div class="wrapper">
+    <h1>Chinni 💙</h1>
+
+    <div class="line">Some people make life beautiful just by existing.</div>
+    <div class="line">You are that person in my life 💙</div>
+    <div class="line">Your smile carries peace wherever it goes.</div>
+    <div class="line">Your cuteness is effortlessly magical 😄</div>
+    <div class="line">Every song feels softer when I think of you 🎶</div>
+    <div class="line">Being your brother is something I’m always proud of.</div>
+    <div class="line">You don’t try to shine — you just do ✨</div>
+    <div class="line">Never forget how special you are, Chinni.</div>
+
+    <button onclick="nextPage()">One More Surprise 💖</button>
+</div>
+
+<script>
+function nextPage(){
+    window.location.href="page3.html";
+}
+</script>
+</body>
+</html>

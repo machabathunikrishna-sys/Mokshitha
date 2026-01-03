@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Magic for Chinni 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Handwritten font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(180deg,#0a1a2a,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:#fff;
+}
+
+/* Stage */
+.stage{
+    text-align:center;
+    position:relative;
+}
+
+/* Buttons */
+button{
+    padding:12px 28px;
+    margin:12px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s ease;
+}
+button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(0,180,255,0.8);
+}
+
+/* Cake Body */
+.cake{
+    width:260px;
+    height:120px;
+    margin:40px auto 0;
+    position:relative;
+    display:none;
+    background:#ff9ecb;           
+    border-radius:0 0 25px 25px;
+    overflow:visible;
+    border:2px solid #e26ea0;
+}
+
+/* Icing Layer */
+.cake::before{
+    content:"";
+    position:absolute;
+    top:-25px;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    height:25px;
+    background:#fff;
+    border-radius:20px 20px 10px 10px;
+    border:2px solid #eee;
+    z-index:2;
+}
+
+/* Cake Name */
+.cake-name{
+    position:absolute;
+    bottom:15px;
+    width:100%;
+    text-align:center;
+    font-size:1.6rem;
+    font-family:'Pacifico', cursive;
+    color:#ff147f;
+    text-shadow:2px 2px 2px rgba(0,0,0,0.4),0 0 10px rgba(255,20,127,0.6);
+    opacity:0;
+    transform:scale(0.8);
+    animation:fadeScale 1.2s ease forwards 0.8s;
+    z-index:3;
+}
+
+/* Candle */
+.candle{
+    width:14px;
+    height:40px;
+    background:#fff;
+    position:absolute;
+    top:-60px;
+    left:50%;
+    transform:translateX(-50%);
+    display:none;
+    border-radius:3px;
+    z-index:4;
+}
+
+/* Flame */
+.flame{
+    width:16px;
+    height:22px;
+    background:radial-gradient(circle,#fff6a0,#ff9800,#ff4500);
+    border-radius:50%;
+    position:absolute;
+    top:-22px;
+    left:-2px;
+    display:none;
+    animation:flicker 0.18s infinite alternate;
+    box-shadow:0 0 20px rgba(255,180,50,0.7),0 0 40px rgba(255,140,0,0.5);
+    z-index:5;
+}
+
+/* Candle Glow */
+.glow{
+    box-shadow:0 0 50px rgba(255,180,50,0.5);
+}
+
+/* Animations */
+@keyframes flicker{
+    from{transform:scale(1) rotate(-2deg)}
+    to{transform:scale(1.25) rotate(2deg)}
+}
+@keyframes fadeScale{
+    0%{opacity:0; transform:scale(0.8);}
+    100%{opacity:1; transform:scale(1);}
+}
+
+/* Decorations */
+.particle, .sparkle, .balloon, .firework{
+    position:absolute;
+}
+
+.particle{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(110vh);}
+}
+
+.sparkle{
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 1.5s infinite;
+}
+@keyframes twinkle{
+    0%{opacity:0;}
+    50%{opacity:1;}
+    100%{opacity:0;}
+}
+
+.balloon{
+    width:28px;
+    height:38px;
+    border-radius:50%;
+    animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-20vh);}
+}
+
+.firework{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation:burst 1.5s ease-out forwards;
+}
+@keyframes burst{
+    0%{transform:scale(1);opacity:1;}
+    100%{transform:scale(5);opacity:0;}
+}
+
+/* Final Text */
+.final{
+    font-size:1.6rem;
+    margin-top:25px;
+    display:none;
+    animation:fadeIn 2s ease forwards;
+}
+@keyframes fadeIn{
+    from{opacity:0}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+<div class="stage">
+    <button id="btnCake" onclick="showCake()">Take Cake 🎂</button>
+
+    <div class="cake" id="cake">
+        <div class="cake-name">Chinni 💙</div>
+        <div class="candle" id="candle">
+            <div class="flame" id="flame"></div>
+        </div>
+    </div>
+
+    <div>
+        <button id="btnDecorate" style="display:none" onclick="decorate()">Decorate 🎉</button>
+        <button id="btnCandle" style="display:none" onclick="addCandle()">Add Candle 🕯️</button>
+        <button id="btnLight" style="display:none" onclick="lightCandle()">Light Candle 🔥</button>
+        <button id="btnBlow" style="display:none" onclick="blowCandle()">Blow Candle 💨</button>
+    </div>
+
+    <div class="final" id="finalText">
+      💙  Happy Birthday Chinni 💙<br>
+         ❤️ I Love U Molaka ❤️ 
+    </div>
+</div>
+
+<script>
+const cake=document.getElementById("cake");
+const btnCake=document.getElementById("btnCake");
+const btnDecorate=document.getElementById("btnDecorate");
+const btnCandle=document.getElementById("btnCandle");
+const btnLight=document.getElementById("btnLight");
+const btnBlow=document.getElementById("btnBlow");
+const candle=document.getElementById("candle");
+const flame=document.getElementById("flame");
+const finalText=document.getElementById("finalText");
+
+function showCake(){
+    cake.style.display="block";
+    btnCake.style.display="none";
+    btnDecorate.style.display="inline-block";
+}
+
+function decorate(){
+    // Confetti
+    for(let i=0;i<60;i++){
+        let p=document.createElement("div");
+        p.className="particle";
+        p.style.left=Math.random()*100+"vw";
+        p.style.background=`hsl(${Math.random()*360},90%,60%)`;
+        p.style.animationDuration=(3+Math.random()*3)+"s";
+        document.body.appendChild(p);
+    }
+
+    // Sparkles
+    for(let i=0;i<20;i++){
+        let s=document.createElement("div");
+        s.className="sparkle";
+        s.style.left=Math.random()*100+"vw";
+        s.style.top=Math.random()*100+"vh";
+        document.body.appendChild(s);
+    }
+
+    // Balloons
+    for(let i=0;i<12;i++){
+        let b=document.createElement("div");
+        b.className="balloon";
+        b.style.left=Math.random()*100+"vw";
+        b.style.background=`hsl(${Math.random()*360},80%,60%)`;
+        document.body.appendChild(b);
+    }
+
+    // Fireworks
+    for(let i=0;i<10;i++){
+        let f=document.createElement("div");
+        f.className="firework";
+        f.style.left=Math.random()*100+"vw";
+        f.style.top=Math.random()*50+"vh";
+        f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        document.body.appendChild(f);
+    }
+
+    btnDecorate.style.display="none";
+    btnCandle.style.display="inline-block";
+}
+
+function addCandle(){
+    candle.style.display="block";
+    btnCandle.style.display="none";
+    btnLight.style.display="inline-block";
+}
+
+function lightCandle(){
+    flame.style.display="block";
+    cake.classList.add("glow");
+    btnLight.style.display="none";
+    btnBlow.style.display="inline-block";
+}
+
+function blowCandle(){
+    flame.style.opacity=0;
+    cake.classList.remove("glow");
+    btnBlow.style.display="none";
+    finalText.style.display="block";
+}
+</script>
+</body>
+</html>
